@@ -229,6 +229,7 @@ private fun groupOf(entry: Entry, mediaPackages: Set<String>): AppGroup {
             BuiltInApps.Phone -> AppGroup.PHONE
             BuiltInApps.Web -> AppGroup.WEB
             BuiltInApps.ScreenSharing -> AppGroup.SCREEN_SHARING
+            BuiltInApps.GoogleMaps -> AppGroup.MAPS
             BuiltInApps.Exit -> AppGroup.EXIT
             else -> AppGroup.SETTINGS
         }

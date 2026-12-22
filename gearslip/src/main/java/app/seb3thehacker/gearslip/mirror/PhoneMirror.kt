@@ -2,6 +2,9 @@ package app.seb3thehacker.gearslip.mirror
 
 import android.content.Context
 import android.graphics.PointF
+import android.graphics.Rect
+import android.os.Build
+import android.util.DisplayMetrics
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
 import android.media.projection.MediaProjection

@@ -1,13 +1,14 @@
-name: Test APK
+name: Build and Release Revolt APK
 
 on:
   push:
     branches:
       - "feature/google-maps-android10"
   pull_request:
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   debug-apk:
@@ -21,10 +22,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Build debug APK
         run: ./gradlew :gearslip:assembleDebug -PnoR8
-      - name: Upload test APK
-        uses: actions/upload-artifact@v4
+      - name: Publish direct APK release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
         with:
-          name: Revolt-Google-Maps-test
-          path: build/Gearslip-debug.apk
-          if-no-files-found: error
-          retention-days: 14
+          tag_name: revolt-google-maps-test-${{ github.run_number }}
+          name: Revolt Google Maps Test ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          body: |
+            Experimental Android 10 compatibility build.
+
+            This build currently launches and mirrors the regular Google Maps phone UI.
+            It is not yet the native Android Auto Maps projection interface.
+
+            Fork attribution and upstream licensing remain with the original Gearslip project.
+          prerelease: true
+          draft: false
+          files: build/Gearslip-debug.apk
+          fail_on_unmatched_files: true

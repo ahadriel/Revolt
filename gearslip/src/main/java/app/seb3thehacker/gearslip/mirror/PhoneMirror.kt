@@ -131,8 +131,14 @@ object PhoneMirror {
      */
     fun mapToPhone(context: Context, x: Float, y: Float): PointF? {
         if (frameWidth == 0 || frameHeight == 0) return null
-        val bounds = context.getSystemService(WindowManager::class.java)
-            ?.currentWindowMetrics?.bounds ?: return null
+        val bounds = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            context.getSystemService(WindowManager::class.java)?.currentWindowMetrics?.bounds
+        } else {
+            val metrics = DisplayMetrics()
+            @Suppress("DEPRECATION")
+            context.getSystemService(WindowManager::class.java)?.defaultDisplay?.getRealMetrics(metrics)
+            Rect(0, 0, metrics.widthPixels, metrics.heightPixels)
+        } ?: return null
         val phoneW = bounds.width().toFloat()
         val phoneH = bounds.height().toFloat()
         if (phoneW <= 0f || phoneH <= 0f) return null

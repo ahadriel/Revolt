@@ -664,6 +664,10 @@
     <!-- Built-in apps -->
     <string name="app_browser">Browser</string>
     <string name="app_screen_sharing">Screen sharing</string>
+    <string name="app_google_maps">Google Maps</string>
+    <string name="google_maps_mirror_title">Google Maps on your car display</string>
+    <string name="google_maps_mirror_body">This experimental mode mirrors the Maps app from the HomeTab. Approve the screen-capture prompt on the tablet. This is phone-screen mirroring, not Google’s native Android Auto map interface.</string>
+    <string name="google_maps_mirror_start">Start Google Maps</string>
     <string name="app_exit">Exit</string>
     <string name="navapps_unpin">Unpin from nav bar</string>
     <string name="navapps_full">Nav bar is full (%1$d pinned)</string>

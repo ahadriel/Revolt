@@ -35,7 +35,8 @@ class MirrorService : Service() {
         }
 
         val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, 0) ?: 0
-        val data = intent?.getParcelableExtra(EXTRA_RESULT_DATA, Intent::class.java)
+        @Suppress("DEPRECATION")
+        val data = intent?.getParcelableExtra<Intent>(EXTRA_RESULT_DATA)
         if (data == null) {
             GearslipLog.e("mirror service started without a consent result")
             stopSelf()

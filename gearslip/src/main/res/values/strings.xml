@@ -664,6 +664,13 @@
     <!-- Built-in apps -->
     <string name="app_browser">Browser</string>
     <string name="app_screen_sharing">Screen sharing</string>
+    <string name="app_google_maps">Google Maps</string>
+    <string name="google_maps_mirror_title">Google Maps on your car display</string>
+    <string name="google_maps_mirror_body">Start projection to show Google Maps from this device. Android will ask you to approve screen capture before Maps opens.</string>
+    <string name="google_maps_mirror_start">Start Google Maps projection</string>
+    <string name="google_maps_mirror_active">Google Maps is being projected. Touches on the car display are sent back to this device. Stop projection to return to Revolt.</string>
+    <string name="google_maps_mirror_stop">Stop projection</string>
+    <string name="google_maps_mirror_missing">Google Maps is not installed on this device. Install it before starting projection.</string>
     <string name="app_exit">Exit</string>
     <string name="navapps_unpin">Unpin from nav bar</string>
     <string name="navapps_full">Nav bar is full (%1$d pinned)</string>

@@ -10,6 +10,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.Button
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -19,16 +22,21 @@ import app.seb3thehacker.gearslip.R
 import app.seb3thehacker.gearslip.mirror.PhoneMirror
 
 /**
- * Experimental Google Maps entry point.
+ * Projects the regular Google Maps phone app to the receiving display.
  *
- * Maps does not expose its Android Auto car surface to an unofficial host. This deliberately
- * uses Gearslip's existing, user-consented MediaProjection path instead: the phone launches
- * Google Maps and its display is mirrored to the car. The phone will ask for screen-capture
- * consent before the map opens.
+ * This is intentionally a user-consented MediaProjection session, not Google's native
+ * Android Auto navigation surface. Touches are relayed by Gearslip's accessibility service.
  */
 @Composable
 fun GoogleMapsMirrorScreen() {
     val context = LocalContext.current
+    val active by PhoneMirror.active.collectAsState()
+    val mapsInstalled = remember(context) {
+        runCatching {
+            context.packageManager.getApplicationInfo(GOOGLE_MAPS_PACKAGE, 0)
+        }.isSuccess
+    }
+
     Column(
         modifier = Modifier.fillMaxSize().padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -40,15 +48,28 @@ fun GoogleMapsMirrorScreen() {
         )
         Spacer(Modifier.height(12.dp))
         Text(
-            text = stringResource(R.string.google_maps_mirror_body),
+            text = stringResource(
+                if (!mapsInstalled) R.string.google_maps_mirror_missing
+                else if (active) R.string.google_maps_mirror_active
+                else R.string.google_maps_mirror_body
+            ),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(24.dp))
-        Button(onClick = {
-            PhoneMirror.open(context, GOOGLE_MAPS_PACKAGE)
-        }) {
-            Text(stringResource(R.string.google_maps_mirror_start))
+        Button(
+            enabled = mapsInstalled,
+            onClick = {
+                if (active) PhoneMirror.requestStop()
+                else PhoneMirror.open(context, GOOGLE_MAPS_PACKAGE)
+            },
+        ) {
+            Text(
+                stringResource(
+                    if (active) R.string.google_maps_mirror_stop
+                    else R.string.google_maps_mirror_start
+                )
+            )
         }
     }
 }
